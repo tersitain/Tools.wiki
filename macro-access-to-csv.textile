@@ -1,0 +1,8 @@
+Option Compare Database
+Option Explicit
+Sub subExportAllModuleforAccess()
+Dim vbcComp As Object
+For Each vbcComp In CurrentDb.TableDefs
+       DoCmd.TransferText acExportDelim, , vbcComp.Name, "C:\DB_csv\" & vbcComp.Name & ".csv"
+    Next vbcComp
+End Sub
